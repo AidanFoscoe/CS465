@@ -2,13 +2,15 @@
 CS465 Full Stack with MEAN
 
 Architecture:
+
 Throughout this project, I worked with various types of frontend development. The Express part of the application is mainly used for the customer-facing side of the website. Express handles requests from the browser and sends the appropriate information back to the user. JavaScript is used to add functionality and make the website respond to different user actions. The Angular SPA is different because it uses components and TypeScript to manage the application. Instead of reloading the entire page whenever the user moves to a different section, Angular can update only the parts of the page that need to change.
 
 The Angular SPA was useful for the administrative side because it allowed me to break the application into reusable components and connect it to the backend API. I was able to use components for things such as the navigation bar, trip listings, trip cards, login page, and trip forms. Having these separate components made the application easier to organize and manage instead of putting all of the functionality into one large page.
 
 The backend uses a NoSQL MongoDB database because the information for the application works well with a document-based database. MongoDB stores information in a JSON-like format, which makes it a good fit for an application that uses JavaScript. It also made it easier to store and retrieve information about the trips and connect the database to the Node.js and Express backend. Mongoose also helped by allowing me to create models and work with the MongoDB data without having to use traditional SQL queries.
 
-Functionality
+Functionality:
+
 JSON and JavaScript are different because JavaScript is a programming language, while JSON is a way of formatting and transferring data. JSON was used in my project to help the frontend and backend communicate with each other. For example, when the Angular application requested the trip information, the backend could send the trip data back as JSON. Angular could then take that information and display it on the page.
 
 JSON helped connect the different parts of the application together. The frontend could send a request to the API, the Express server could process the request and get the information from MongoDB, and then the server could send the results back to the frontend as JSON. This allowed the frontend, backend, and database to work together without being directly connected to each other.
@@ -17,14 +19,16 @@ During the project, I also had to refactor some of my code to make the applicati
 
 Reusable UI components are helpful because they keep me from having to write the same code over and over again. For example, the trip card component can be used to display multiple trips without creating a separate piece of code for every trip. If I need to change something about how the trip cards work or look, I can make the change to the component and have it apply wherever that component is being used. This makes the application easier to update and maintain.
 
-Testing
+Testing:
+
 Testing the full stack application required me to make sure that the different parts of the application were working correctly together. This included testing the frontend, backend, database, and API. API testing was important because I needed to make sure the different endpoints were returning the correct information and handling requests properly.
 
 The HTTP methods tell the application what type of action needs to be performed. For example, a GET request can be used to retrieve trips, a POST request can be used to add a new trip, and other methods can be used to update or delete information. The endpoint tells the application which information or resource the request is trying to access. Testing these requests helped make sure the API was working correctly before connecting everything to the Angular application.
 
 Security also made testing more difficult because certain parts of the application were only supposed to be available to logged-in users. The login system uses authentication to make sure that an unauthorized user cannot access the administrative features. After logging in, the user receives a token that can be used when making requests to protected endpoints. I had to make sure that the login process worked correctly and that protected areas could not be accessed without being authenticated.
 
-Reflection
+Reflection:
+
 This course helped me get a better understanding of how all the different parts of a full stack application work together. I had worked with programming and databases before, but this project gave me more experience actually connecting the frontend, backend, database, and API together to create one working application.
 
 Throughout the project, I worked with Angular, TypeScript, JavaScript, Node.js, Express, MongoDB, APIs, and authentication. I became more comfortable working with Angular components and services and learned more about how a single-page application works. Adding the login and authentication features also helped me understand how security is used to protect parts of an application that should only be available to certain users.
