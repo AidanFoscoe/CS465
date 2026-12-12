@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken'); // Enable JSON Web Tokens
 
+
 // Method to authenticate our JWT
 function authenticateJWT(req, res, next) {
     // console.log('In Middleware');
@@ -45,9 +46,9 @@ function authenticateJWT(req, res, next) {
     next(); // We need to continue or this will hang forever
 }
 
+
 const tripsController = require('../controllers/trips');
 const authController = require('../controllers/authentication');
-
 
 //define route for registration and login
 router

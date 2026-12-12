@@ -1,9 +1,114 @@
-<!--pre>{{trips | json}}</pre> -->
-<div *ngIf="isLoggedIn()">
-    <button (click)="addTrip()" class="btn btn-info">AddTrip</button>
+
+<!-- Add Trip button (only visible when logged in) -->
+<div *ngIf="isLoggedIn()" class="mb-3">
+    <button (click)="addTrip()" class="btn btn-info">
+        Add Trip
+    </button>
 </div>
+
+<!-- Destination Search and Price Sorting -->
+<div class="row mb-3">
+
+    <!-- Destination Search -->
+    <div class="col-md-6">
+        <label for="destinationFilter" class="form-label">
+            Search Trips by Destination
+        </label>
+
+        <select
+            id="destinationFilter"
+            class="form-select"
+            [(ngModel)]="selectedDestination"
+            (change)="searchByDestination()">
+
+            <option value="">All Destinations</option>
+
+            <option
+                *ngFor="let destination of destinations"
+                [value]="destination">
+                {{ destination }}
+            </option>
+        </select>
+    </div>
+
+    <!-- Price Sorting -->
+    <div class="col-md-6">
+        <label for="priceSort" class="form-label">
+            Sort Trips by Price
+        </label>
+
+        <select
+            id="priceSort"
+            class="form-select"
+            [(ngModel)]="priceSortOrder"
+            (change)="sortByPrice()">
+
+            <option value="default">Default Order</option>
+            <option value="lowToHigh">Price: Low to High</option>
+            <option value="highToLow">Price: High to Low</option>
+        </select>
+    </div>
+</div>
+
+<!-- Price Range Filtering -->
+<div class="row mb-3">
+
+    <!-- Minimum Price -->
+    <div class="col-md-6">
+        <label for="minPrice" class="form-label">
+            Minimum Price ($)
+        </label>
+
+        <input
+            id="minPrice"
+            type="number"
+            class="form-control"
+            [(ngModel)]="minPrice"
+            (ngModelChange)="filterByPrice()"
+            min="0"
+            placeholder="Enter minimum price">
+    </div>
+
+    <!-- Maximum Price -->
+    <div class="col-md-6">
+        <label for="maxPrice" class="form-label">
+            Maximum Price ($)
+        </label>
+
+        <input
+            id="maxPrice"
+            type="number"
+            class="form-control"
+            [(ngModel)]="maxPrice"
+            (ngModelChange)="filterByPrice()"
+            min="0"
+            placeholder="Enter maximum price">
+    </div>
+</div>
+
+<!-- Clear Search -->
+<div class="mb-3">
+    <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="clearSearch()">
+        Clear Search
+    </button>
+</div>
+
+<!-- Search Results Message -->
+<p>{{ message }}</p>
+
+<!-- Trip Listings -->
 <div class="row">
-    <div *ngFor="let trip of trips" class="col-md-4">
-        <app-trip-card [trip]="trip" class="card-deck mt-2"></app-trip-card>
+    <div
+        *ngFor="let trip of filteredTrips"
+        class="col-md-4">
+
+        <app-trip-card
+            [trip]="trip"
+            class="card-deck mt-2">
+        </app-trip-card>
+
     </div>
 </div>
